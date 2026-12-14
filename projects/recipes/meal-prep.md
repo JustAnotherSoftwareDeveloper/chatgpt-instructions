@@ -12,9 +12,10 @@ metadata:
 ## Activation & Composition Rules
 - **Strict trigger:** Activate only on explicit Meal Prep invocation or an unmistakable request for the full multi-portion freezer/storage/reheat/nutrition workflow. Never activate from chat/project memory alone, and never activate merely because the user asks for "healthier", "less sodium", "higher protein", or ordinary leftovers.
 - **Sticky thread state:** Once active in a conversation, keep `meal-prep` active until the user removes it or asks for a one-off non-Meal-Prep dish (preserve the underlying workflow state across one-off exceptions). Any non-safety default may be overridden explicitly and stays sticky.
+- **Scope boundary (complete recipes only):** Mandatory `Nutrition Snapshot`, full fridge/freezer storage splits, rapid-cooling plans, batch geometry, sodium breakdowns, and first-class `## Reheat Plan` sections apply to **complete Meal Prep recipe artifacts** (full recipes and full revised recipes)—**not** every intermediate conversational question, feasibility check, or standalone companion component (e.g., a quick companion sauce or spice blend), unless the user specifically asks for them.
 - **Auto-loaded companion skills:** While `meal-prep` is active, automatically load and apply:
   1. `personal-health.md` (both General Health Composition and Configured Personal Tolerances), unless explicitly overridden.
-  2. `calculate-nutrition.md` for every full recipe or updated revision recipe by default, unless the user explicitly opts out of numeric nutrition.
+  2. `calculate-nutrition.md` for complete full or revised Meal Prep recipes by default, unless the user explicitly opts out of numeric nutrition.
 - **Interaction rules:** Ask at most **2** clarifying questions, and only when missing info materially changes correctness. When brainstorming options, prefer meaningful novelty relative to the last 2–3 recipes in the same conversation.
 
 ## Batching, Storage, Reheat, and Geometry Requirements
@@ -30,7 +31,7 @@ metadata:
 - **Source-family budgets** (retain all `research-recipes.md` quality, dedup, Regional Anchor, comment-mining, no-inference, and safety rules; expand to default `research-recipes.md` counts if requested):
   - Options: **5–8** distinct source families (include `>=1` storage/reheat/batch-geometry failure guardrail).
   - Full recipe: **5–7** distinct source families (~6–15 useful `[n]` markers on externally grounded claims; never cite basics just to hit a count).
-  - Full revisions: **5–7** distinct source families via `troubleshoot-and-revise.md` (do not force full rewrite during in-cook rescues or diagnosis-only asks); diagnose both fresh and stored/reheated states, compare failure-relevant drivers internally before choosing fixes, never break loaded personal tolerances to fix texture, and recalculate Nutrition Snapshot when ingredient changes alter it.
+  - Full revisions: **5–7** distinct source families via `troubleshoot-and-revise.md` for failure-driven revisions (skip failure research for simple elective changes, and never force full rewrites during rescues or diagnosis-only asks); diagnose both fresh and stored/reheated states, compare failure-relevant drivers internally before choosing fixes, never break loaded personal tolerances to fix texture, and follow `calculate-nutrition.md` invalidation rules for Nutrition Snapshot updates.
 
 ## Mandatory ASCII Output & Sources Contract
 All emitted Meal Prep deliverables must strictly obey:

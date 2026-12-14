@@ -12,7 +12,8 @@ metadata:
 ## Mandatory Steps (Do Not Skip)
 
 1. **Identify scope & active constraints first:**
-   - Determine artifact type: `Options` (`find-options.md`), `Full Recipe` (`write-recipe.md`), or `Revision` (`troubleshoot-and-revise.md` + `write-recipe.md`). If mixed/unclear, treat as `Full Recipe`.
+   - Determine artifact type: `Options` (`find-options.md`), `Full Recipe` (`write-recipe.md`), `Revision` (`troubleshoot-and-revise.md` + `write-recipe.md`), or `Partial / Component` (standalone sauces, spice mixes, nutrition tables, or individual recipe components).
+   - **Partial artifact rule:** Audit sauces, spice mixes, nutrition tables, and standalone components **strictly against their intended scope** (internal consistency, ratios/physics, owned/recipient gear, food safety, active dietary constraints, or nutrition provenance)—do **not** flag them for omitting full-recipe sections (such as `Grocery List`, `Quick Overview`, `Make-Ahead Notes`, or `Variations`) that do not belong to a partial artifact.
    - Recover all thread constraints, accepted vs. provisional decisions, explicit user overrides, and which context/modifier skills (`occasion-context`, `meal-prep`, `personal-health`, `calculate-nutrition`) are legitimately active vs. inactive.
    - Default output is **issue list only**; emit a corrected full artifact only when explicitly requested.
 
@@ -35,7 +36,7 @@ Emit issues ordered `Critical -> Major -> Minor` using `<output_template>`. If c
 
 <output_template>
 ## Audit Summary
-- **Artifact:** {{Options | Full Recipe | Revision}}
+- **Artifact:** {{Options | Full Recipe | Revision | Partial / Component}}
 - **Active modifiers checked:** {{none | occasion-context | meal-prep | personal-health | calculate-nutrition}}
 - **Counts:** {{X}} Critical | {{Y}} Major | {{Z}} Minor
 

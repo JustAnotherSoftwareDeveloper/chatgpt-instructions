@@ -12,6 +12,7 @@ metadata:
 ## Mandatory Rules (No Shortcuts, No Invention)
 - **Zero invention & no partial sums:** Never fabricate nutrient numbers. Exhaust source tiers per missing field before writing `NA`. A recipe-level nutrient may be numeric **only** when every included ingredient contribution for that nutrient is resolved numerically in compatible units/forms; if any ingredient stays unresolved after tier exhaustion, set that recipe row to `NA` (do not publish a partial sum). One `NA` row never invalidates the rest of the table.
 - **No hard stop:** If a calculator fails, escalate to another Tier 6 calculator or continue with direct Tier 1–5 ingredient derivation—never drop the Nutrition Snapshot over a tool failure.
+- **Invalidation & preservation:** Recalculate nutrition whenever **ingredients, brands/SKUs, quantities, serving sizes/yields, or retained/consumed fractions** materially change. Preserve existing valid nutrition calculations unchanged for unrelated edits (such as wording updates, cooking sequence/technique tweaks that do not alter consumed ingredients, pan swaps, or service/reheat notes).
 - **Source attribution:** Populate `Source basis` per row (or tightly grouped set). Cite a Tier 6 calculator in `## Sources` **only** if it materially contributed to displayed values.
 
 ## Source Hierarchy (Per Ingredient / Per Missing Field)
