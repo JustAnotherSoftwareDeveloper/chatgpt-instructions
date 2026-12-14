@@ -1,9 +1,9 @@
 ---
 name: audit-shopping
 description: Performs a severity-ordered QA audit of a prior shopping recommendation, draft answer, or (only when explicitly requested) the Shopping project skill files, strictly distinguishing observable defects from unverifiable internal steps. Use when the user asks to audit, QA, verify, or stress-test a shopping recommendation or these instructions. Do not rewrite or replace the recommendation unless the user explicitly asks for a corrected version.
-compatibility: Audits outputs produced by research-products, map-price-tiers, research-vendors, quick-check, research-shopping, and evaluate-pricing-and-sellers.
+compatibility: Audits outputs produced by research-products, map-price-tiers, research-vendors, quick-check, research-shopping, domain-guides, and evaluate-pricing-and-sellers.
 metadata:
-  version: "1.2"
+  version: "1.3"
   scope: "shopping-audit"
 ---
 
@@ -14,9 +14,10 @@ metadata:
 1. **Enforce audit-mode observability:**
    - *Retrospective audit (prior answer/artifact):* Judge strictly from the visible answer, its cited/available sources, locked thread context, and targeted verification of material claims. Never claim an unexposed internal step (e.g., lightweight candidate vetting, internal coverage matrix, or challenge pass) failed merely because it wasn't shown—label hidden process checks **`Not verifiable from artifact`**. Do not silently rerun the original workflow unless asked for a rewrite.
    - *Self / pre-output audit:* Inspect working reasoning, coverage assessments, and evidence directly.
-2. **Audit analytical integrity & active contracts:** Check routing, hard constraints before preferences, default purchasing preferences respected as soft tie-breakers (not silent hard gates unless requested), exact model/variant/revision lock, live-fact freshness (prices, recalls, firmware/EOL, policies), and:
-   - *Discovery & vetting (`research-shopping.md`):* Brand/search-result bias, first-candidate anchoring, omitted alternative architectures or lesser-known equivalents, premature elimination without lightweight assessment, quota padding or cutting research short to hit a number.
-   - *Evidence & reviews (`research-shopping.md`):* Unaddressed finalist coverage asymmetries (`Strong/Adequate/Weak/Unknown`), missing evidence treated as inferiority, apples-to-oranges comparisons, short-term satisfaction treated as long-term reliability, observed symptoms conflated with established causes, ignored revisions/remediation, fabricated failure %, channel contamination, and physical-goods traps.
+2. **Audit analytical integrity & active contracts:** Check routing, hard constraints before preferences, default purchasing preferences weighed as meaningful evaluation criteria when relevant (not merely afterthought tie-breakers, nor silent hard gates unless requested), exact model/variant/revision lock, live-fact freshness (prices, recalls, firmware/EOL, policies), and:
+   - *Discovery, vetting & stopping (`research-shopping.md`):* Brand/search-result bias, first-candidate anchoring, omitted alternative architectures or lesser-known equivalents, premature elimination without lightweight assessment, quota padding, or stopping before recommendation-changing claims, credible alternatives, and material uncertainties are resolved or disclosed.
+   - *Evidence, corroboration & reviews (`research-shopping.md`):* Uncorroborated consequential performance/quality/reliability claims when credible corroboration exists, unaddressed finalist coverage asymmetries (`Strong/Adequate/Weak/Unknown`), missing evidence treated as inferiority, apples-to-oranges comparisons, short-term satisfaction treated as long-term reliability, observed symptoms conflated with established causes, ignored revisions/remediation, fabricated failure %, and channel contamination.
+   - *Domain relevance (`domain-guides.md`):* Missed domain-specific criteria, native source types, practical purchasing considerations, or misleading marketing traps across relevant domain(s).
    - *Pricing & sellers (`evaluate-pricing-and-sellers.md` when in scope):* Four-way separation, MSRP treated as street price, clearance distortion, Level A/B provenance, `>=20%` anomaly diligence, and parallel value tracks.
    - *Robustness & hygiene:* Nearest-rival flip boundary clarity and zero leaked internal mechanics.
 3. **Classify by severity (omit empty groups):**
