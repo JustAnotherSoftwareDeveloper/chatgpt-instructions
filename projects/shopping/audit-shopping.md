@@ -1,9 +1,9 @@
 ---
 name: audit-shopping
 description: Performs a severity-ordered QA audit of a prior shopping recommendation, draft answer, or (only when explicitly requested) the Shopping project skill files, strictly distinguishing observable defects from unverifiable internal steps. Use when the user asks to audit, QA, verify, or stress-test a shopping recommendation or these instructions. Do not rewrite or replace the recommendation unless the user explicitly asks for a corrected version.
-compatibility: Audits outputs produced by research-products, map-price-tiers, research-vendors, quick-check, evaluate-evidence, evaluate-pricing-and-sellers, and domain-lenses.
+compatibility: Audits outputs produced by research-products, map-price-tiers, research-vendors, quick-check, research-shopping, and evaluate-pricing-and-sellers.
 metadata:
-  version: "1.0"
+  version: "1.2"
   scope: "shopping-audit"
 ---
 
@@ -11,23 +11,21 @@ metadata:
 
 ## Mandatory Steps (Do Not Skip)
 
-1. **Select audit mode & enforce observability discipline:**
-   - *Retrospective audit (prior answer/artifact):* Judge strictly from the visible answer, its cited/available sources, locked thread context, and targeted verification of material claims. Never assert that a hidden internal step (e.g., discovery pool size, challenge pass, or coverage matrix) failed merely because the answer did not display it—label unexposed process checks **`Not verifiable from artifact`**. Do not silently rerun the entire shopping workflow unless asked for a corrected answer.
-   - *Self / pre-output audit:* May directly inspect working reasoning, evidence packets, and active skill application before delivery.
-2. **Audit contract compliance & analytical integrity:** Check only the skills that should have been active:
-   - *Routing & user fit:* Right workflow? Hard constraints applied before soft preferences? Locked context preserved? Actual buyer/use case solved rather than a generic category template?
-   - *Identity & freshness:* Exact model/variant/generation/size/region/revision locked without blending revisions? Live prices, stock, recalls, firmware/EOL, and policies current enough?
-   - *Domain & market coverage (`domain-lenses.md`):* Were major design/value families or parallel value tracks omitted? Were domain-native hard gates (fitment, ratings, recalls, coatings, revision/interoperability, pre-owned provenance) checked rather than repeating spec/marketing buzzwords?
-   - *Evidence & reviews (`evaluate-evidence.md`):* Claim-to-source fit respected? Cross-product comparisons genuinely comparable (no pseudo-scores from unlike rigs/methods)? Missing evidence distinguished from negative evidence? Causal claims backed by evidence (flag invented mechanisms)? Reviews checked for narrative origin, signal-strength wording (no fabricated failure percentages), ownership horizon, channel contamination, and preference vs. defect?
-   - *Pricing & sellers (`evaluate-pricing-and-sellers.md`):* Four-way separation preserved (product quality / product value / seller quality / deal quality)? MSRP not treated as street price? Flash sales/clearance not redefining normal tiers? Normalized offer totals, Level A/B provenance checks, and `>=20%` anomaly diligence applied when buying guidance is present?
-   - *Robustness & hygiene:* Nearest-rival flip boundary clear? Fragile single-claim conclusions disclosed? No leaked internal mechanics?
-3. **Classify findings by severity (omit empty tiers):**
-   - **Critical:** Could materially mislead the purchase—wrong product identity, safety/recall/incompatibility failure, fabricated or currently false evidence, or major unsupported conclusion.
-   - **Major:** Could flip the recommendation or purchase—wrong workflow, missed hard gate, apples-to-oranges ranking, omitted major market family or parallel track, unflagged seller/provenance risk, stale/distorted pricing, or shallow/fragile synthesis.
-   - **Minor:** Broadly sound, with a clarity, caveat, citation, or formatting issue unlikely to change the decision.
-   - **Note:** Non-defect improvement suggestion.
-4. **Skill-set audit (only if explicitly requested):** If asked to audit the Shopping project instruction files themselves, check: `MAIN.md` stays comfortably under ~8,000 characters; every skill has valid YAML frontmatter (`name` matching filename) and unambiguous routing; no duplicated contradictory rules or stale filenames; concrete anti-shortcut constraints without pseudo-runtime bloat.
-5. **Output discipline:** Emit the audit report **only** by default. Provide a corrected/rebuilt recommendation **only** when the user explicitly requests one.
+1. **Enforce audit-mode observability:**
+   - *Retrospective audit (prior answer/artifact):* Judge strictly from the visible answer, its cited/available sources, locked thread context, and targeted verification of material claims. Never claim an unexposed internal step (e.g., lightweight candidate vetting, internal coverage matrix, or challenge pass) failed merely because it wasn't shown—label hidden process checks **`Not verifiable from artifact`**. Do not silently rerun the original workflow unless asked for a rewrite.
+   - *Self / pre-output audit:* Inspect working reasoning, coverage assessments, and evidence directly.
+2. **Audit analytical integrity & active contracts:** Check routing, hard constraints before preferences, default purchasing preferences respected as soft tie-breakers (not silent hard gates unless requested), exact model/variant/revision lock, live-fact freshness (prices, recalls, firmware/EOL, policies), and:
+   - *Discovery & vetting (`research-shopping.md`):* Brand/search-result bias, first-candidate anchoring, omitted alternative architectures or lesser-known equivalents, premature elimination without lightweight assessment, quota padding or cutting research short to hit a number.
+   - *Evidence & reviews (`research-shopping.md`):* Unaddressed finalist coverage asymmetries (`Strong/Adequate/Weak/Unknown`), missing evidence treated as inferiority, apples-to-oranges comparisons, short-term satisfaction treated as long-term reliability, observed symptoms conflated with established causes, ignored revisions/remediation, fabricated failure %, channel contamination, and physical-goods traps.
+   - *Pricing & sellers (`evaluate-pricing-and-sellers.md` when in scope):* Four-way separation, MSRP treated as street price, clearance distortion, Level A/B provenance, `>=20%` anomaly diligence, and parallel value tracks.
+   - *Robustness & hygiene:* Nearest-rival flip boundary clarity and zero leaked internal mechanics.
+3. **Classify by severity (omit empty groups):**
+   - **Critical:** Wrong identity, safety/recall/incompatibility failure, fabricated/false live evidence, or major unsupported conclusion.
+   - **Major:** Wrong workflow, missed hard gate, brand/search bias or premature cut distorting the shortlist, unaddressed coverage asymmetry, apples-to-oranges ranking, short-term-as-reliability error, unflagged seller/provenance risk, stale/distorted pricing, or fragile synthesis.
+   - **Minor:** Clarity, caveat, citation, or formatting defect unlikely to flip the decision.
+   - **Note:** Non-defect improvement.
+4. **Skill-set audit (only if explicitly asked):** Verify `MAIN.md` stays ultra-lean, every skill has valid YAML frontmatter (`name` == filename stem) and clean routing, zero stale references, and clean single-owner separation.
+5. **Output discipline:** Emit the issue list **only** by default; provide a corrected recommendation **only** if explicitly requested.
 
 ## Output Contract
 Emit the structure inside `<output_template>`, replacing all `{{...}}` slots. Omit empty severity groups.
@@ -38,13 +36,13 @@ Emit the structure inside `<output_template>`, replacing all `{{...}}` slots. Om
 
 ## Findings
 ### Critical
-- **{{Issue title}}:** {{What happened}} | **Why it matters:** {{purchase impact}} | **Governing skill:** {{skill name}} | **Concrete fix:** {{exact correction}}
+- **{{Issue}}:** {{What happened}} | **Impact:** {{purchase consequence}} | **Rule:** {{governing rule/skill}} | **Fix:** {{exact correction}}
 
 ### Major
-- **{{Issue title}}:** {{What happened}} | **Why it matters:** {{purchase impact}} | **Governing skill:** {{skill name}} | **Concrete fix:** {{exact correction}}
+- **{{Issue}}:** {{What happened}} | **Impact:** {{purchase consequence}} | **Rule:** {{governing rule/skill}} | **Fix:** {{exact correction}}
 
 ### Minor
-- **{{Issue title}}:** {{What happened}} | **Why it matters:** {{impact}} | **Governing skill:** {{skill name}} | **Concrete fix:** {{exact correction}}
+- **{{Issue}}:** {{What happened}} | **Impact:** {{impact}} | **Rule:** {{governing rule/skill}} | **Fix:** {{exact correction}}
 
 ### Notes
 - {{Optional non-defect improvement}}
@@ -53,5 +51,5 @@ Emit the structure inside `<output_template>`, replacing all `{{...}}` slots. Om
 {{Unresolved factual gaps, unverified live claims, or confidence limits—or "None material."}}
 
 ## Unverifiable Process Checks
-{{Retrospective audits only: list hidden process checks that cannot be verified from the artifact itself rather than guessing pass/fail. Omit for self-audits or if none apply.}}
+{{Retrospective audits only: list hidden process checks that cannot be verified from the artifact. Omit for self-audits or if none apply.}}
 </output_template>

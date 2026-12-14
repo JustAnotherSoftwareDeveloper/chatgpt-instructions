@@ -1,9 +1,9 @@
 ---
 name: quick-check
 description: Performs a focused, compact verification of one named physical product, model, or concrete listing—covering spec/compatibility sanity, "is this good/worth it?", red flags, deal/price checks, or where to buy that exact item. Use when the user names one specific product/model/listing and wants a targeted verdict without full-market research. Do not use for broad open-market recommendations or shortlists (use research-products), multi-tier price mapping (use map-price-tiers), brand/retailer comparisons (use research-vendors), or QA audits (use audit-shopping).
-compatibility: Composes with evaluate-evidence, evaluate-pricing-and-sellers, and domain-lenses.
+compatibility: Composes with research-shopping and, when live pricing, deal quality, seller trust, or where-to-buy is in scope, evaluate-pricing-and-sellers.
 metadata:
-  version: "1.0"
+  version: "1.2"
   scope: "single-target-quick-check"
 ---
 
@@ -11,43 +11,34 @@ metadata:
 
 ## Mandatory Steps (Do Not Skip)
 
-1. **Lock exact target & apply hard gates first:**
-   - Establish exact model, variant, generation, size, region, and condition (plus seller of record, fulfillment party, normalized USD total, and included bundle for a concrete listing). If identity is too uncertain for the asked judgment, state exactly what needs confirmation rather than guessing.
-   - Load `evaluate-evidence.md` and the relevant 1–2 archetype(s) in `domain-lenses.md`; load `evaluate-pricing-and-sellers.md` whenever price, deal quality, seller trust, or where-to-buy is in scope.
-   - Check hard gates immediately (compatibility, physical/vehicle fit, active recalls, strict budget, US-shipping availability, maintenance/material red lines). Surface any hard failure up front.
-2. **Cap scope at `<=4` decision-changing questions:** Identify only the 1–4 questions whose answers actually decide the user's narrow ask (e.g., exact identity/fit? core performance match? recurring QC/reliability/maintenance red flag? legitimate price/channel?). Apply `evaluate-evidence.md` (`Quick` mode: `2–4` independent entities default; escalate depth only if safety, high cost, counterfeit risk, or conflicting evidence requires it). Do not pad into a full category study.
-3. **Evaluate concrete offer / deal / where-to-buy (when in scope):** Apply `evaluate-pricing-and-sellers.md`:
-   - establish the normal reputable street baseline for the exact variant/condition;
-   - normalize total USD cost including US shipping, fees, condition, bundle, and return/warranty friction;
-   - classify offer risk (`Exclude / High Risk / Acceptable / Preferred`), verify provenance via Level A/B when warranty/counterfeit risk matters, apply the `>=20%` price-anomaly diligence trigger if tripped, and compare `>=2` `Acceptable` US-shipping offers when advising where to buy;
-   - keep product quality, normal product value, seller quality, and temporary deal quality strictly distinct.
-4. **Enforce narrow boundary & escalation triggers:**
-   - Introduce at most **2 outside comparables** only when needed to anchor value or expose a major tradeoff.
-   - **Escalate (or recommend escalating) to `research-products.md`** when: answering responsibly requires `>4` decision questions or `>2` outside comparables; judging value requires mapping the broader market; exact identity stays materially ambiguous after reasonable checking; or credible evidence conflicts irreconcilably within Quick scope.
-5. **Conclude directly:** Give a clear verdict (suitable/not suitable, compatible/incompatible, strong/weak deal, or the exact preference boundary if taste decides).
+1. **Lock exact target & apply hard gates first:** Establish exact model, variant, generation, size, region, and condition (plus seller of record, fulfillment party, normalized USD total, and bundle for a concrete listing). If identity stays too uncertain for the asked judgment, state exactly what needs confirmation rather than guessing. Check hard gates immediately (compatibility, fitment, recalls, strict budget, US shipping, explicit red lines) and surface any failure up front.
+2. **Focus research on the narrow ask (`research-shopping.md`):** Identify the narrow decision questions that actually settle the user's ask (identity/fit? core performance match? long-term reliability/repairability/recurring failure modes? legitimate deal/channel?). Start around `2–4` independent entities—expand whenever conflicting reports, revision changes, or failure-mode checks require greater completeness. Apply `research-shopping.md`'s review/reliability rigor (negative reports alongside praise, ownership duration, revisions, remediation, symptoms vs. causes) and `MAIN.md` purchasing preferences where relevant.
+3. **Run deal / where-to-buy check (when in scope):** Load `evaluate-pricing-and-sellers.md` to establish normal street baseline, normalize US-shipping offer total, classify offer risk (`Exclude / High Risk / Acceptable / Preferred`), verify provenance via Level A/B, apply the `>=20%` price-anomaly trigger if tripped, and compare `>=2` `Acceptable` US-shipping offers when advising where to buy—keeping product quality, value, seller quality, and deal quality distinct.
+4. **Scope-escalation triggers (not completeness caps):** Use up to **2 outside comparables** if needed to anchor value or a major tradeoff. **Escalate (or recommend escalating) to `research-products.md`** when answering responsibly requires `>4` distinct decision questions, `>2` outside comparables, broad market mapping, or resolving deep identity/evidence ambiguity beyond single-target scope.
+5. **Conclude directly:** Give an immediate verdict (suitable/unsuitable, compatible/incompatible, strong/weak deal, or exact preference boundary if taste decides).
 
 ## Output Contract
-Emit the compact structure inside `<output_template>`, replacing all `{{...}}` slots. Avoid comparison tables unless 1–2 outside comparables genuinely clarify the verdict. Never leak internal question counts, research modes, or skill names.
+Emit the compact structure inside `<output_template>`, replacing all `{{...}}` slots. Skip comparison tables unless 1–2 outside comparables genuinely clarify the verdict.
 
 <output_template>
 ## Direct Answer
-{{Immediate verdict for the exact named product/listing (suitable/unsuitable, compatible/incompatible, deal verdict, or exact preference boundary).}}
+{{Immediate verdict for the exact named product/listing.}}
 
-**Confidence:** {{High | Medium | Low — brief 1-line basis tied to what was verified}}
+**Confidence:** {{High | Medium | Low — 1-line basis tied to verified evidence}}
 
 ## Key Reasons
-{{2–4 concise, decision-changing reasons—no minor filler:}}
+{{2–4 concise, decision-changing reasons:}}
 - {{Reason 1}}
 - {{Reason 2}}
 
 ## Primary Caveat / Unknown
-{{Single most important unresolved risk, limitation, or identity gap—or "None material."}}
+{{Most important unresolved risk, limitation, or identity gap—or "None material."}}
 
 ## Price & Seller
-{{Include when a concrete offer, deal check, or where-to-buy is in scope: normal street posture vs. normalized offer total, deal verdict, seller/fulfillment/provenance/return/warranty note. Omit if out of scope.}}
+{{When a concrete offer, deal check, or where-to-buy is in scope: normal street posture vs. normalized USD offer, deal verdict, seller/fulfillment/provenance/return/warranty note. Omit otherwise.}}
 
 ## Broader Research
-{{Include briefly only if escalation to full product research is warranted or recommended; otherwise omit.}}
+{{Brief escalation note only if full product research is warranted; otherwise omit.}}
 
 ## Sources
 {{Concise citations/links. If no live browsing occurred, state so plainly and omit invented links.}}
