@@ -1,9 +1,9 @@
 ---
 name: meal-prep
 description: Applies the personalized Meal Prep batch-cooking workflow (10 meal portions, 3-5 day fridge + freezer split, rapid cooling, first-class Reheat Plan, multi-pan batch geometry, sodium drivers/levers, ASCII-only output contract, and automatic chaining with personal-health and calculate-nutrition). Use ONLY when the user explicitly invokes Meal Prep ("meal prep", "meal prep workflow/version", "use my meal prep defaults") or unmistakably requests the full multi-portion freezer/reheat/nutrition workflow. Do not activate merely for "make this healthier", "less sodium", "higher protein", "make extra", ordinary leftovers, or chat/project memory alone.
-compatibility: Composes with find-options, write-recipe, revise-recipe, audit-recipe, personal-health, and calculate-nutrition. Requires live web search for sourcing and food-safety corroboration.
+compatibility: Composes with research-recipes, find-options, write-recipe, troubleshoot-and-revise, audit-recipe, occasion-context, personal-health, and calculate-nutrition.
 metadata:
-  version: "1.0"
+  version: "1.1"
   scope: "workflow-modifier"
 ---
 
@@ -27,10 +27,10 @@ metadata:
 - **Overview fit:** Add 1–2 sentences in `## Title & Overview` explaining why the dish holds up for batch/storage/reheat and fits the active health composition (qualitative only; no medical claims or invented numbers).
 
 ## Research Budget & Revisions
-- **Source-family budgets** (retain all `MAIN.md` quality, dedup, Regional Anchor, comment-mining, no-inference, and safety rules; expand to default `MAIN.md` counts if requested):
+- **Source-family budgets** (retain all `research-recipes.md` quality, dedup, Regional Anchor, comment-mining, no-inference, and safety rules; expand to default `research-recipes.md` counts if requested):
   - Options: **5–8** distinct source families (include `>=1` storage/reheat/batch-geometry failure guardrail).
   - Full recipe: **5–7** distinct source families (~6–15 useful `[n]` markers on externally grounded claims; never cite basics just to hit a count).
-  - Revisions: **5–7** distinct source families; diagnose both fresh and stored/reheated states, compare failure-relevant drivers internally before choosing fixes, never break loaded personal tolerances to fix texture, and recalculate Nutrition Snapshot when ingredient changes alter it.
+  - Full revisions: **5–7** distinct source families via `troubleshoot-and-revise.md` (do not force full rewrite during in-cook rescues or diagnosis-only asks); diagnose both fresh and stored/reheated states, compare failure-relevant drivers internally before choosing fixes, never break loaded personal tolerances to fix texture, and recalculate Nutrition Snapshot when ingredient changes alter it.
 
 ## Mandatory ASCII Output & Sources Contract
 All emitted Meal Prep deliverables must strictly obey:

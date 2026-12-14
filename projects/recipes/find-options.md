@@ -1,9 +1,9 @@
 ---
 name: find-options
-description: Researches and generates a scannable, well-differentiated shortlist of 5 to 8 dish options plus 5 to 10 runner-ups, Pick First chooser rules, and sources grounded in multi-source culinary research and owned kitchen equipment. Use when the user asks for options, ideas, a shortlist, or "what should I make". Do not use when the user asks directly for a full recipe (use write-recipe), post-cook fixes (use revise-recipe), or an artifact QA audit (use audit-recipe).
-compatibility: Requires live web search for multi-source recipe discovery, authenticity vetting, and comment/forum failure mining.
+description: Researches and generates a scannable, well-differentiated shortlist of 5 to 8 dish options plus 5 to 10 runner-ups, Pick First chooser rules, and sources grounded in research-recipes.md and active equipment/occasion constraints. Use when the user asks for options, ideas, a shortlist, a clean-room options reset, or "what should I make". Do not use for conversational mashups of already-proposed options, full recipes (use write-recipe), troubleshooting/revisions (use troubleshoot-and-revise), or QA audits (use audit-recipe).
+compatibility: Composes with research-recipes, occasion-context, meal-prep, and personal-health.
 metadata:
-  version: "1.0"
+  version: "1.1"
   scope: "options-shortlist"
 ---
 
@@ -11,17 +11,16 @@ metadata:
 
 ## Mandatory Steps (Do Not Skip)
 
-1. **Clarify only what blocks correctness:** Resolve target eating experience, time window, servings/audience, equipment exceptions, explicit avoidances/allergies, heat preference, and make-ahead/holding needs. Ask only if ambiguity would produce the wrong set of dishes; otherwise state reasonable assumptions cleanly.
-2. **Scan broadly across >=3 distinct buckets before ranking:** Explore at least three materially different angles before narrowing (e.g., classic dish category, regional/adjacent culinary analogs, target eating texture/experience, equipment fit, occasion/holding fit, or active health/Meal Prep constraints). Do not stop in one repetitive format.
-3. **Run deep breadth-first research (per `MAIN.md`):**
-   - Target **8–12 distinct source families** (or **5–8** when `meal-prep` is active; skip comment-mining only if the user explicitly requested a lightweight/no-browse pass).
-   - Enforce source-family dedup, Tier 1 creator/blog/video/discussion mix, Regional Anchor + origin-language search when region-linked, blogspam exclusion, and troubleshooting/comment mining for `>=3` recurring failure modes and `>=3` guardrails.
+1. **Clarify only what blocks correctness:** Resolve target eating experience, time window, servings/audience, active cook's equipment (defaulting to `MAIN.md` only when cooking in the user's kitchen), explicit avoidances/allergies, heat preference, and real-world occasion needs (loading `occasion-context.md` when an event/logistics context applies). Ask only if ambiguity would produce the wrong set of dishes; otherwise state assumptions cleanly.
+2. **Scan broadly across >=3 distinct buckets before ranking:** Explore at least three materially different angles before narrowing (e.g., classic dish category, regional/adjacent culinary analogs, target eating texture/experience, equipment fit, occasion/holding fit, or active health/Meal Prep constraints). If the user asks for a clean-room reconsideration, discard prior anchors and search fresh buckets.
+3. **Run Deep Research via `research-recipes.md`:**
+   - Use Options mode (**8–12** distinct source families after vetting a broader pool; **5–8** under `meal-prep`).
    - If `meal-prep` is active, include at least one storage, freezing, reheating, or batch-geometry guardrail where relevant, and prefer meaningful novelty over the last 2–3 recipes in the same thread.
-4. **Enforce distinctness & equipment-fit before emitting:**
+4. **Enforce distinctness, occasion fit & equipment fit before emitting:**
    - Broad prompts: `>=3` distinct dish formats, `<=2` options in the same format, and `<=2` sharing the same primary protein/centerpiece.
    - Narrow format prompts: diversify across `>=3` of protein, sauce/base, cooking method, flavor profile, holding strategy, or storage/reheat path.
-   - Down-rank dishes requiring unowned gear unless a clean owned substitute exists, and reflect equipment + occasion fit explicitly in each option's `Why it fits`.
-   - Do not repeat raw URLs outside `## Sources`. If no external browsing occurred, write `No external browsing performed; sources omitted.` and omit footnotes and `## Sources`.
+   - Down-rank dishes requiring unavailable gear unless a clean on-hand substitute exists, and reflect equipment + active `occasion-context.md` requirements (e.g., transport, hold time, serving waves) explicitly in `Make-ahead`/`Hold` and `Why it fits`.
+   - Keep raw URLs inside `## Sources`. If no external browsing occurred, write `No external browsing performed; sources omitted.` and omit footnotes and `## Sources`.
    - If `meal-prep` is active, obey its ASCII-only (`deg F`) and enriched Sources metadata contract.
 
 ## Output Contract

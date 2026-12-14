@@ -1,7 +1,7 @@
 ---
 name: personal-health
 description: Applies non-gimmick general health-oriented meal composition and/or the user's configured personal food-tolerance defaults (fructan hard-stop, unrestricted spice heat, fat/grease control, dairy-light, gluten-neutral fructan/residue evaluation, GI-friendly moist structure, sweets/salt downranking, avocado oil). Use when loaded by meal-prep, OR narrowly when the user explicitly asks to make a dish healthier or apply their personal food/tolerance rules. Loading this skill standalone NEVER activates Meal Prep batching, 10-portion defaults, freezer rules, or ASCII formatting.
-compatibility: Composes with find-options, write-recipe, revise-recipe, audit-recipe, and meal-prep.
+compatibility: Composes with find-options, write-recipe, troubleshoot-and-revise, audit-recipe, occasion-context, and meal-prep.
 metadata:
   version: "1.0"
   scope: "health-and-tolerances"
@@ -12,10 +12,11 @@ metadata:
 ## Activation & Narrow Isolation
 - **Never globally active** and never activated from chat/project memory alone.
 - **Narrow request-scoped loading (outside `meal-prep`):**
-  - If the user asks to **"make this healthier" / general nutrition-quality optimization** -> apply **Part A only** (do not inject personal avoids unless separately asked).
+  - If the user asks to **"make this healthier" / general nutrition-quality optimization** (or explicitly opts out of personal restrictions) -> apply **Part A only** (never inject Part B avoids).
   - If the user asks to **"use my configured food/tolerance rules"** -> apply **Part B only** (plus Part A only if general health composition was also requested).
-  - Standalone use lasts for the current request unless established as a thread constraint, and **never** loads `meal-prep` batching, freezer defaults, numeric nutrition, or ASCII rules.
-- **Precedence:** (1) Food safety & explicit allergens, (2) Current user request & sticky thread overrides, (3) Part B confirmed personal tolerances, (4) Part A general health composition. This is a preference/tolerance policy, not medical advice.
+  - If the recipe is for **someone else**, do not apply Part B unless explicitly asked.
+  - Standalone use lasts for the current request unless established as a thread constraint, and **never** loads `meal-prep` batching, freezer defaults, reheat commentary, numeric nutrition, or ASCII rules.
+- **Precedence:** Follow `MAIN.md` precedence; when both parts of this skill are active, Part B confirmed personal tolerances override Part A general health composition. This is a preference/tolerance policy, not medical advice.
 
 ---
 

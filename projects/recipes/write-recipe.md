@@ -1,9 +1,9 @@
 ---
 name: write-recipe
-description: Researches, reconciles ratios, and drafts a complete, cue-driven, equipment-matched recipe following the canonical full-recipe template (grocery list, use-order ingredients, Gather & Stage, recovery branches, make-ahead/reheat, troubleshooting, geometry/scaling, variations, and sources). Use when the user asks for a full recipe, draft, or recipe build from scratch or a chosen option. Do not use for shortlists (use find-options), post-cook failure fixes (use revise-recipe), or QA audits (use audit-recipe).
-compatibility: Requires live web search for multi-source ratio reconciliation, comment/forum failure mining, and safety verification.
+description: Researches, reconciles ratios, and drafts a complete, cue-driven, equipment-matched recipe following the canonical full-recipe template (grocery list, use-order ingredients, Gather & Stage, recovery branches, make-ahead/reheat, troubleshooting, geometry/scaling, variations, and sources). Use when the user asks for a full recipe or canonical recipe emission from scratch or accumulated thread state. Do not use for shortlists (use find-options), conversational component/sauce questions or recipe negotiation, troubleshooting/revisions (use troubleshoot-and-revise), or QA audits (use audit-recipe).
+compatibility: Composes with research-recipes, occasion-context, meal-prep, personal-health, and calculate-nutrition.
 metadata:
-  version: "1.0"
+  version: "1.1"
   scope: "full-recipe"
 ---
 
@@ -11,16 +11,15 @@ metadata:
 
 ## Mandatory Steps (Do Not Skip)
 
-1. **Research & reconcile before drafting (per `MAIN.md`):**
-   - Target **6–9 distinct source families** (or **5–7** when `meal-prep` is active; skip comment-mining only if the user explicitly requested a lightweight/no-browse draft).
-   - Extract yield/vessel, temps/times, core ratios (salt %, hydration, fat, spice), sequence, sensory cues, tools, and `>=3` comment/forum-mined failure modes + `>=3` corrective guardrails.
-   - Reconcile overlapping ratio bands into a grounded middle and put authentic alternatives in `Variations`. Follow the **no-inference rule**: never guess missing measurable parameters; adopt only primary-stated or `>=2`-source corroborated values.
+1. **Run Deep Research via `research-recipes.md` before drafting:**
+   - Use Full Recipe mode (**6–9** distinct source families after vetting a broader pool; **5–7** under `meal-prep`). If emitting from already-researched thread state, carry forward verified evidence and run Targeted Validation only for newly introduced changes or open gaps.
    - If the user supplies a source URL, treat it as primary input and triangulate material technique or safety disagreements against 1–3 independent sources.
-2. **Apply owned gear, physics, and active modifier skills:**
-   - Map every tool to the kitchen inventory in `MAIN.md` (preferred first, owned substitute in parentheses with tradeoff). Apply dark-metal (`-25 deg F` / 5 min early) and glass (`+5–10 min`) calibration rules whenever relevant.
+2. **Apply active gear, occasion contracts, locked decisions, and modifier isolation (`MAIN.md`):**
+   - Map every tool to the active kitchen (`MAIN.md` inventory by default, or the stated recipient's gear when cooking for someone else; preferred first, substitute in parentheses with tradeoff). Apply dark-metal (`-25 deg F` / 5 min early) and glass (`+5–10 min`) calibrations when using those pans.
+   - Carry forward all **accepted** thread decisions (and still-valid calculated nutrition); exclude rejected paths and unaccepted proposals; honor active `occasion-context.md` deliverables (service/plating plan, hold/replenishment, packing/transport, wave sizing, split roles, or outdoor/cold-chain notes).
    - Enforce exact **ingredient parity** across `Grocery List`, `Ingredients`, and `Instructions` (every ingredient listed once per aisle in Grocery List; zero empty aisle headings; zero orphan ingredients).
    - Use U.S. customary units by default; add parenthetical metric when source-derived or precision-critical (salt, yeast, leavener, doughs).
-   - Compose cleanly with `meal-prep.md`, `personal-health.md`, and `calculate-nutrition.md` **only** when those skills are active—never leak their sections or constraints otherwise.
+   - Compose cleanly with `occasion-context.md`, `meal-prep.md`, `personal-health.md`, and `calculate-nutrition.md` **only** when active—never leak Meal Prep batch/reheat/ASCII rules into standalone `personal-health` or ordinary recipes. Honor explicit user format overrides (such as wrapping output in a Markdown code block).
    - If browsing occurred, use numeric `[n]` footnote markers (aim for ~6–15 useful grounded markers when `meal-prep` is active—never cite kitchen basics just to hit a count) and keep raw URLs inside `## Sources`. If no browsing occurred, label it an unsourced draft and omit footnotes and `## Sources`.
 
 ## Output Contract
@@ -30,7 +29,7 @@ Emit the exact structure inside `<output_template>`, replacing all `{{...}}` slo
 # {{Recipe Title}}
 
 ## Title & Overview
-{{3-5 sentences: flavor, eating experience, origin/transliteration when relevant, make-ahead fit. If meal-prep or personal-health is active, add 1-2 sentences on batch/reheat fit and qualitative health composition without medical claims or invented numbers.}}
+{{3-5 sentences: flavor, eating experience, origin/transliteration when relevant, and occasion/make-ahead fit when relevant. If meal-prep is active, add 1-2 sentences on batch/storage/reheat fit. If personal-health (Part A or via meal-prep) is active, add 1-2 sentences on qualitative health composition without medical claims or invented numbers.}}
 
 ## Tags
 `tags: [{{3-8 lowercase-hyphenated tags}}]`
@@ -119,10 +118,10 @@ Emit the exact structure inside `<output_template>`, replacing all `{{...}}` slo
 ## Nutrition Snapshot (per serving)
 {{Render verbatim using calculate-nutrition.md output template.}}
 
-<!-- INCLUDE when occasion/meal-prep requires it or sodium/serving notes materially help -->
+<!-- INCLUDE when occasion/meal-prep requires it or sodium/service/transport/holding notes materially help -->
 ## Special Notes
 - **Sodium notes** *(required for meal-prep)*: Top 3 sodium drivers + 2–4 concrete levers; report sodium per 1000 kcal when Calories and Sodium are numeric.
-- **Serving / holding notes:** {{brief, practical}}
+- **Occasion / service / transport notes** *(only when relevant)*: {{plating/service sequence, hold/replenish triggers, packing/transport/destination gear, wave sizing, or split roles}}
 
 ## Variations
 <!-- 2-4 meaningful variants, 1-2 sentences each, no sub-bullets; must never silently violate locked constraints or active health/tolerance rules. -->
