@@ -1,83 +1,44 @@
 ---
 name: choose-lineup
-description: Optimizes a fantasy football manager's complete weekly starting lineup across all roster slots (QB, RB, WR, TE, FLEX, Superflex, K, D/ST), applying schedule/FLEX slot rules, injury/bye triage, matchup floor-vs-ceiling posture, and late-swap contingencies. Use when the user shares their roster and asks to set, pick, review, or optimize their full lineup for the week. Do not use when the user is only comparing 2 to 4 specific candidates for a single position slot (use start-or-sit instead), or asking for trades, drafts, or general waiver rankings.
-compatibility: Requires web search to verify current-week NFL matchups, kickoff times, Vegas lines, weather, practice reports, and injury statuses.
+description: Optimizes the complete 9-slot weekly starting lineup (QB, 2 RB, 2 WR, TE, RB/WR/TE FLEX, K, D/ST) for Let Mike Cook (Weenie Hut Sr.) using live Flaim roster/opponent data, joint RB/WR/FLEX combination testing, injury workload scenarios, late-swap FLEX rules, and ET lock deadlines. Use when the user asks to set, optimize, or review their full weekly lineup. Do not use when comparing 2 to 4 candidates for a single slot (use start-or-sit), evaluating pickups/streamers (use waivers-and-streaming), or auditing past weeks (use post-week-review).
+compatibility: Requires connected league-data tools (Flaim or equivalent MCP server) and current web search.
 metadata:
-  version: "1.0"
+  version: "3.1"
   phase: "in-season"
   scope: "full-roster"
 ---
 
 # Choose Weekly Lineup
 
-## Purpose
-Build the highest-EV full weekly starting lineup from a user's complete roster, accounting for scoring rules, live injury/bye/weather realities, matchup posture (floor vs. ceiling), correlation, and kickoff-window slot management.
+## Mandatory Steps (Do Not Skip)
 
-## Required Inputs
-Collect from the user's message, uploaded screenshot/roster list, or established thread context:
-- **Full roster** (starters, bench, and IR) and **starting slot configuration** (e.g., 1 QB, 2 RB, 2 WR, 1 TE, 1 FLEX, K, D/ST; note Superflex or extra FLEX slots).
-- **Scoring format** (PPR, Half-PPR, Standard, 4-pt vs. 6-pt passing TD, TE Premium).
-- **Target NFL week** (infer current NFL week when omitted and verify via live search).
-- **Optional matchup context:** Projected favorite vs. underdog status, opponent's key players, or live score if mid-week/Sunday late-swap.
+1. **Pull live league & NFL state before forming any take:**
+   - Via Flaim: refresh target week, league settings (including the full D/ST points+yards scoring table), my full roster (starters, 7 bench, 1 IR), locked slots/players, opponent's full roster and current lineup, live scores, and standings/playoff tiebreaker context.
+   - Via web search: verify every player's opponent, bye, **ET** kickoff time, official injury tag, Wed–Fri practice logs (`DNP`/`LP`/`FP`), Vegas game total/spread/implied team total, stadium weather (flag sustained wind >= 15–20 mph or heavy precipitation), and last 3–5 game usage (snaps, routes, targets, touches). Record timestamps on breaking news; explicitly flag anything that could not be verified.
 
-**If inputs are missing:**
-- If the roster itself is missing, ask for it before generating a lineup.
-- If scoring format or slot layout is unstated, assume standard modern defaults (`Half-PPR`, `4-pt passing TD`, `1 QB / 2 RB / 2 WR / 1 TE / 1 FLEX / 1 K / 1 D/ST`), state those assumptions clearly at the top, and proceed—do not stall with unnecessary questions unless the ambiguity would materially break slot legality.
+2. **Audit every rostered player—no reputation free passes:**
+   - Check health, snap/route trends, QB/OL situation, and matchup for **every** player on the roster *before* looking at ESPN projections or consensus. Never auto-lock a player on draft pedigree or name value alone (clear, healthy volume starters can be summarized in one line *after* passing the check).
+   - For every injured, returning, or mid-game-exit player, explicitly evaluate **(a) normal workload, (b) active/limited or decoy risk, and (c) out / early exit**—and note whether external projections still assume a full workload.
 
-## Workflow
+3. **Optimize contested RB/WR/FLEX slots jointly, then validate & attack your call:**
+   - Do not pick RB1, RB2, WR1, WR2, and FLEX in isolation. Compare the **top 2–3 legal full combinations** across all unlocked RB/WR/TE candidates under Full-PPR scoring and estimate the realistic edge over my currently set lineup where defensible.
+   - Cross-check at least two genuinely independent analysts/outlets (e.g., FantasyPros, Fantasy Life, ETR, RotoWire, PFF, FTN). Read the substantive rationale, discard takes predating injury/depth-chart news, and resolve material disagreements with your independent read rather than averaging them.
+   - Pressure-test the recommended lineup with a concrete **blind-name test** and the strongest substantive argument for the runner-up combination. Do not flip merely to look contrarian.
 
-### 1. Audit Roster & Verify Live Week Data
-Use web search to verify current-week information before locking any slot. Never guess or rely on stale memory for:
-- **Eligibility & bye weeks:** Confirm every player's opponent, kickoff window (Thu / Int'l / Sat / Sun Early / Sun Late / SNF / MNF), and bye status.
-- **Health & practice progression:** Check official designations (`Out`, `IR`, `Doubtful`, `Questionable`) and Wed–Fri practice logs (`DNP`, `LP`, `FP`). Treat Friday `FP` as normal expectation; treat Friday `LP`/`DNP` + `Questionable` as elevated game-time risk.
-- **Game environments:** Pull Vegas game totals, spreads, and implied team totals (prioritize offenses implied ~24+ points for skill upside; target lowest opposing implied totals for D/ST).
-- **Weather:** Flag outdoor games with sustained wind >= 15–20 mph, heavy rain, or snow (primarily downgrades deep passing and kickers).
-- **Recent role & usage:** Check recent snap share, route participation, target share/TPRR, carry/opportunity share, and any coaching/depth-chart/QB changes.
+4. **Model the opponent honestly before choosing floor vs. ceiling:**
+   - Build **both** the opponent's current lineup AND their **optimal attainable lineup** (respecting their locks, injuries, and bench)—never assume a weak record means a weak weekly lineup.
+   - Name the 2–3 players or cross-team correlations most likely to decide the matchup.
+   - Only tilt toward floor or ceiling when it measurably improves win probability or total-points playoff seeding—never throw away significant expected points to chase a "boom/bust" narrative.
 
-If live browsing is unavailable or a specific fact cannot be verified, state that explicitly and label affected slots as needing manual pre-kickoff verification.
+5. **Enforce locks, FLEX timing, and pre-kickoff contingencies:**
+   - Respect every already-locked starter and bench player; never recommend an impossible swap or start an `Out`/`IR`/bye player.
+   - **Late-swap FLEX rule:** Put earlier-kickoff starters in dedicated RB/WR/TE slots and the latest-playing eligible starter in `FLEX` whenever feasible (an early FLEX is only acceptable if no eligible later starter exists).
+   - For every questionable or weather-exposed starter, name an exact **same-window or later-window** bench pivot (`If X -> Play Y`) and exact **ET** lock/check-in times. If a late questionable starter has **no** credible late pivot, explicitly price that zero-risk *before* earlier alternatives lock.
+   - If a slot has a bye/injury hole or clearly weak K/D/ST, flag it briefly with verified league-available options (defer deep add/drop work to `waivers-and-streaming`).
 
-### 2. Triage Every Rostered Player Into Tiers
-1. **Must-Start Locks:** Clear weekly starters with strong volume and healthy status. Lock them in without wasting output space on lengthy explanations.
-2. **Contested Decisions:** Marginal slots (typically WR2/WR3, RB2, FLEX/Superflex, streaming QB/TE/K/D/ST, or injured studs). Evaluate these using position-appropriate metrics:
-   - **QB:** Rushing floor (designed runs/scrambles), implied team total, pass volume/efficiency, 4-pt vs. 6-pt pass TD scoring, opposing pass rush vs. OL, schedule-adjusted FPTS allowed (`aFPA`).
-   - **RB:** Opportunity share (carries + targets), snap share, goal-line/red-zone role, pass-game route participation (critical in PPR), positive Vegas spread/game script, opposing front-seven run defense.
-   - **WR:** Target share, targets per route run (TPRR), route participation, air yards / WOPR, slot-vs-perimeter alignment vs. opponent coverage (man/zone & shadow CB risk), PPR vs. Standard scoring tilt.
-   - **TE:** Route participation (favor >= 70% of dropbacks; penalize heavy blockers), target share & red-zone targets, TE Premium bonus, opposing TE `aFPA`.
-   - **D/ST:** Lowest opposing implied team total (primary factor), opponent sack/pressure vulnerability, backup/turnover-prone QB, weather chaos.
-   - **K:** High team implied total, dome or clean weather, offense that moves the ball reliably with red-zone field-goal opportunities, kicker range/accuracy.
-3. **Clear Sits / Byes / Out:** Bench players, bye-week players, and inactive/Out/IR players.
-4. **Holes & Streaming Flags:** If any required starting slot has no viable healthy/non-bye option—or has a clearly poor streaming D/ST or K—flag the exact slot and note what to target on waivers (without turning the reply into a full waiver guide).
-
-### 3. Apply Portfolio Strategy (Matchup Posture & Correlation)
-Adjust marginal and FLEX calls at the **lineup level**, not in isolation:
-- **Projected Favorite (or protecting a live lead):** Minimize variance. Favor high-floor volume (pass-catching RBs, high target-share WRs, clean health reports). Avoid boom-or-bust deep threats or shaky GTDs. When close, starting the QB paired with an opponent's WR1/TE1 can act as a natural lead-protecting hedge.
-- **Projected Underdog (or trailing significantly):** Maximize variance and ceiling. Favor high-air-yard/big-play WRs, TD-upside plays, and positive **QB + WR/TE stacks** (or game bring-backs) to generate spike-week outcomes.
-- **Neutral / Unknown Opponent:** Maximize expected points with balanced floor/ceiling.
-- **Anti-Correlation Check:** Flag close calls that create unnecessary negative correlation (e.g., starting a D/ST against your own starting QB/RB/WR). Do not bench a clear stud solely to avoid conflict, but use it as a tiebreaker on marginal slots.
-
-### 4. Enforce Schedule & FLEX Slot-Placement Rules (Mandatory)
-- **The FLEX Rule:** NEVER place a Thursday Night, International/early-window, or Saturday player in a FLEX or Superflex slot. Assign earliest-playing starters to their dedicated positional slots (`RB`, `WR`, `TE`, `QB`) and place the **latest-playing** eligible starter(s) in `FLEX` / `Superflex` to preserve Sunday/Monday pivot flexibility.
-- **Game-Time Decision (GTD) Contingencies:** For every `Questionable` starter—especially in Sunday Late, SNF, or MNF games—specify an exact bench pivot that plays in the **same or later** kickoff window. If no same/later-window bench pivot exists, explicitly warn the user before early games lock.
-
-## Output Format
-
-1. **Assumptions & Context** *(1–2 compact lines)*: Week, scoring format, slot layout, and matchup posture (`Balanced` / `Favorite – Floor` / `Underdog – Ceiling`).
-2. **Recommended Starting Lineup** *(Markdown table)*:
-   | Slot | Starter | Matchup | Kickoff | Status / Risk | Notes |
-   | :--- | :--- | :--- | :--- | :--- | :--- |
-   *(Respect the FLEX Rule in slot placement; mark locks briefly and flag GTD/weather risks.)*
-3. **Key Contested Calls**: Concise, evidence-backed bullets explaining *only* the close decisions (why Starter beat Bench Alternative, citing Vegas/usage/matchup/scoring).
-4. **Bench & Inactive Summary**: Quick grouped list (`Bench`, `Bye`, `Out/IR`) with any notable upside stash or contingency role.
-5. **Pre-Kickoff Watchlist & Pivot Plan**: Actionable triggers (e.g., Friday practice report, 90-minute inactive check, wind threshold) with exact backup swaps by kickoff window.
-6. **Roster / Streaming Flags** *(only if applicable)*: Call out empty slots, bye-week holes, or glaring K/D/ST streaming needs.
-
-## Guardrails & Final Checks
-- Never recommend an `Out`, `IR`, or bye-week player as a starter.
-- Never place an earlier-kickoff player in FLEX/Superflex when a later-kickoff starter is eligible for that slot.
-- Avoid recency/box-score chasing (fluke TDs on low snaps) and name-value inertia (ignoring lost snap share or QB injuries).
-- Verify before replying:
-  - [ ] Every required roster slot is filled legally (or flagged as an open hole needing an add).
-  - [ ] Live week matchups, byes, injuries, and kickoff windows were verified (or gaps explicitly disclosed).
-  - [ ] FLEX/Superflex holds the latest-playing eligible starter(s).
-  - [ ] Every `Questionable` starter has a concrete contingency plan.
-  - [ ] Scoring format and matchup posture are reflected in the close calls.
+## Output Requirements (Decision-First, No Filler)
+Scale depth to closeness, injury risk, and playoff stakes—don't pad obvious locks:
+- **Lead with the call:** Exact changes from my current lineup (and estimated gain if defensible) plus a clean 9-slot table (`Slot | Current -> Recommended | Opponent | Kickoff ET | Lock/Health | Key Driver`).
+- **Contested decisions & injury scenarios:** Show the runner-up combination, usage/matchup evidence, independent-source reconciliation, injury scenarios, and the strongest case for the alternative.
+- **Opponent & matchup reality:** Opponent's current vs. optimized lineup, swing players, and honest uncertainty (separating projection disagreement, player variance, and injury/role risk—zero invented probabilities).
+- **Bench, pivots & ET deadlines:** Exact `If X -> Play Y` contingencies, chronological **ET** lock/inactive/weather checkpoints, any glaring streaming flag, and timestamped material sources + open gaps.
