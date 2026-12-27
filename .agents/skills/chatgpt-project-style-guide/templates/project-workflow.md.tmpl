@@ -1,0 +1,47 @@
+---
+name: <workflow-file>
+description: Produces a complete <deliverable> following the canonical output contract. Use when asked for <positive trigger phrases or formal deliverable>. Do not use for <near-miss A> (use <sibling-a>), <near-miss B> (use <sibling-b>), or quick follow-ups handled from MAIN.md.
+compatibility: Composes with <supporting-file> and <modifier-file>. Requires <tool if applicable>.
+metadata:
+  version: "1.0"
+  scope: "<workflow-scope>"
+---
+
+# <Workflow Title>
+
+## Mandatory Steps
+
+1. **Gather verified inputs via `<supporting-file>.md` (if applicable):** Run the required research tier for new deliverables; reuse verified thread evidence for follow-ups and corroborate user-supplied links independently.
+2. **Apply `MAIN.md` precedence and thread state:** Honor hard constraints, locked decisions, recipient context, active modifiers (`<modifier-file>.md`), and explicit format overrides while omitting unconfirmed proposals and inactive modifiers.
+3. **Disclose browsing status:** Cite verified sources in `## Sources` when browsing occurred; otherwise label the output unsourced and omit footnotes and `## Sources`.
+
+## Output Contract
+Emit the structure inside `<output_template>`, replacing every `{{slot}}` and following conditional comments. Keep rules outside the tag out of the reply.
+
+<output_template>
+# {{Deliverable Title}}
+
+## Overview
+{{2-3 sentences: recommendation, decisive tradeoff, and constraint fit.}}
+
+## Key Inputs & Assumptions
+- **Constraints:** {{confirmed non-negotiables}}
+- **Baseline:** {{active defaults or recipient context}}
+- **Gaps:** {{unverified items, or "None"}}
+
+## Primary Recommendation
+- **Choice:** {{recommended path or deliverable core}}
+- **Rationale:** {{evidence-backed reasoning}}
+- **Risks & mitigations:** {{1-3 failure modes and fixes}}
+
+<!-- INCLUDE ONLY WHEN <modifier-file>.md IS ACTIVE -->
+## Modifier Plan
+{{Required modifier fields when active.}}
+
+## Alternatives & Tradeoffs
+- **{{Alternative}}:** {{when this option beats the primary choice}}
+
+<!-- OMIT ENTIRELY IF NO EXTERNAL BROWSING OCCURRED -->
+## Sources
+1. {{Source Name — URL — why used}}
+</output_template>

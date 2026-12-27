@@ -1,0 +1,24 @@
+# Optional OpenAI sidecar placed at skills/<skill-name>/agents/openai.yaml.
+# Remove unused optional sections before running chatgpt-skill-check.
+
+interface:
+  display_name: "My Skill Name"
+  short_description: "Summarize concrete task outcome in 25 to 64 characters."
+  # Optional relative paths into ./assets/ (files must exist if uncommented):
+  # icon_small: "./assets/icon-small.png"
+  # icon_large: "./assets/icon-large.png"
+  # brand_color: "#1F6FEB"
+  # default_prompt: "Use @my-skill-name to <run concrete starter task>."
+
+policy:
+  # Set to false to require explicit @my-skill-name invocation.
+  allow_implicit_invocation: true
+
+# Optional: uncomment only when this skill requires external MCP tools.
+# dependencies:
+#   tools:
+#     - type: "mcp"
+#       value: "<server-or-tool-id>"
+#       description: "Read-only lookup of <specific resource>."
+#       transport: "streamable_http"
+#       url: "https://example.com/mcp"
