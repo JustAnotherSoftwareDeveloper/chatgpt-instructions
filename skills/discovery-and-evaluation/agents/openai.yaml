@@ -1,0 +1,7 @@
+interface:
+  display_name: "Discovery & Evaluation"
+  short_description: "Map option spaces, vet eligibility, and compare tradeoffs."
+  default_prompt: "Use @discovery-and-evaluation to map alternatives or compare candidates."
+
+policy:
+  allow_implicit_invocation: true
