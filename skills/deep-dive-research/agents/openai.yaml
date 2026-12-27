@@ -1,0 +1,7 @@
+interface:
+  display_name: "Deep Dive Research"
+  short_description: "Multi-source research, primary verification, and synthesis."
+  default_prompt: "Use @deep-dive-research to investigate a claim or topic with primary sources."
+
+policy:
+  allow_implicit_invocation: true
