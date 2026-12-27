@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "chatgpt-lint"
 version = "0.1.0"
-description = "Validation-only CLI and shared primitives for ChatGPT Projects and Global ChatGPT Skills."
+description = "Validation and packaging CLI and shared primitives for ChatGPT Projects and Global ChatGPT Skills."
 requires-python = ">=3.11"
 dependencies = [
     "click>=8.1",
@@ -16,6 +16,7 @@ dependencies = [
 [project.scripts]
 chatgpt-project-check = "cli.chatgpt_project_check:main"
 chatgpt-skill-check = "cli.chatgpt_skill_check:main"
+chatgpt-skill-zip = "cli.chatgpt_skill_zip:main"
 
 [dependency-groups]
 dev = [

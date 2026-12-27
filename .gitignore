@@ -5,3 +5,6 @@
 .plans/
 .audit/
 .tasks/
+
+# Generated skill upload archives
+dist/

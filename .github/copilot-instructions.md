@@ -25,14 +25,14 @@ Route every task in this repository to its owning zone, skill family, and local 
    - **Contents:** Project-local OpenCode and Antigravity coding-agent skills discovered natively by both tools.
    - **Planning, authoring, and review:** `skill-architect`, `skill-factory`, `skill-reviewer`
 
-## Validation Package — `scripts/chatgpt-lint/`
+## Validation & Packaging Package — `scripts/chatgpt-lint/`
 
-- Validation-only Python 3.11+ package exposing `chatgpt-project-check` and `chatgpt-skill-check`, owned by `enterprise-python-writer`.
-- Run the validator test suite with `uv run --directory scripts/chatgpt-lint pytest -q`.
-- Run `chatgpt-project-check` and `chatgpt-skill-check` with `--project scripts/chatgpt-lint` from the repository root so relative `projects/` and `skills/` paths resolve from the repo root.
+- Python 3.11+ package exposing `chatgpt-project-check`, `chatgpt-skill-check`, and `chatgpt-skill-zip`, owned by `enterprise-python-writer`.
+- Run the package test suite with `uv run --directory scripts/chatgpt-lint pytest -q` (or `make test`).
+- Run `chatgpt-project-check`, `chatgpt-skill-check`, and `chatgpt-skill-zip` with `--project scripts/chatgpt-lint` from the repository root (or via `make check` / `make zip`) so relative `projects/`, `skills/`, and `dist/` paths resolve from the repo root.
 
 ## Scope Exclusions
 
-- **No upload or sync automation:** Keep `.zip` packagers, staging manifests, and browser upload scripts out of this repository.
+- **No upload or sync automation:** Local `.zip` skill archives are generated into gitignored `dist/` for manual upload; keep remote upload APIs, staging manifests, and browser upload scripts out of this repository.
 - **No eval suites:** Keep behavioral eval harnesses and transcript-grading workflows out of this repository.
 - **Python-only Global Skill scripts:** Bundled scripts under `skills/<name>/scripts/` use Python 3.11+ only (no Bash, Node.js, or TypeScript), and unit tests live strictly under `tests/skills/<name>/`.
