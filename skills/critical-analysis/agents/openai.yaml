@@ -1,0 +1,7 @@
+interface:
+  display_name: "Critical Analysis"
+  short_description: "Test hypotheses, trace mechanisms, and model uncertainty."
+  default_prompt: "Use @critical-analysis to test a hypothesis, mechanism, or forecast."
+
+policy:
+  allow_implicit_invocation: true
