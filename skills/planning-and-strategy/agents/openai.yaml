@@ -1,0 +1,7 @@
+interface:
+  display_name: "Planning & Strategy"
+  short_description: "Formulate coherent strategies, roadmaps, and executable plans."
+  default_prompt: "Use @planning-and-strategy to develop a grounded strategy or feasible plan for this objective."
+
+policy:
+  allow_implicit_invocation: true
