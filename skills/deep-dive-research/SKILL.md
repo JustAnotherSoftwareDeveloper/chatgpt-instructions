@@ -1,6 +1,6 @@
 ---
 name: deep-dive-research
-description: "Use only when a request calls for deep-dive multi-source investigation, primary-source verification of disputed claims, historical baselining, lagging-indicator research, or broadening an inadequate search. Do not use for routine fact lookups, casual chat, retrospectives, argument critique, option selection, troubleshooting, or audits."
+description: "Use only when a request calls for deep-dive multi-source investigation, primary-source verification of disputed claims, historical baselining, lagging-indicator research, or broadening an inadequate search. Do not use for routine fact lookups, casual chat, retrospectives, argument critique, option selection, strategy, planning, troubleshooting, or audits."
 compatibility: "Tool-agnostic; adapts to whichever web search, document inspection, connected data, and calculation tools are active in the session."
 metadata:
   version: "1.0.0"

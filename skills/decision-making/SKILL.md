@@ -1,6 +1,6 @@
 ---
 name: decision-making
-description: "Use only when making a consequential course-of-action choice, deciding whether to commit or wait under uncertainty, allocating resources, or reviewing prior decision quality. Do not use for casual picks, domain project workflows, deep research, hypothesis critique, option discovery, execution plans, troubleshooting, audits, or broad retrospectives."
+description: "Use only when making a consequential course-of-action choice, deciding whether to commit or wait under uncertainty, allocating resources, or reviewing prior decision quality. Do not use for casual picks, domain project workflows, deep research, hypothesis critique, option discovery, strategies, execution plans, troubleshooting, audits, or broad retrospectives."
 compatibility: "Tool-agnostic; adapts to whichever web search, document inspection, and calculation tools are active in the session."
 metadata:
   version: "1.0.0"
