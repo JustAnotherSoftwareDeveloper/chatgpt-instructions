@@ -1,0 +1,7 @@
+interface:
+  display_name: "Diagnosis & Troubleshooting"
+  short_description: "Diagnose observed failures, isolate causes, and verify fixes."
+  default_prompt: "Use @diagnosis-and-troubleshooting to diagnose an observed failure or verify a fix."
+
+policy:
+  allow_implicit_invocation: true
