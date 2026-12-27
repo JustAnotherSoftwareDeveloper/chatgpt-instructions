@@ -1,0 +1,7 @@
+# Planning, research, analysis, proposal, audit, and execution workspaces
+.research/
+.analysis/
+.proposals/
+.plans/
+.audit/
+.tasks/
