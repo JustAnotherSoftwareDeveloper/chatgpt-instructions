@@ -1,6 +1,6 @@
 ---
 name: discovery-and-evaluation
-description: "Use only when substantively discovering viable alternatives, mapping an option space, shortlisting against requirements, or comparing competing candidates and tiers. Do not use for routine lookups, casual picks, shopping or recipe project workflows, deep research, hypothesis critique, final decisions, planning, troubleshooting, or audits."
+description: "Use only when substantively discovering viable alternatives, mapping an option space, shortlisting against requirements, or comparing competing candidates and tiers. Do not use for routine lookups, casual picks, shopping or recipe project workflows, deep research, hypothesis critique, final decisions, planning, retrospectives, troubleshooting, or audits."
 compatibility: "Tool-agnostic; adapts to whichever web search, document inspection, connected data, and calculation tools are active in the session."
 metadata:
   version: "1.0.0"
@@ -12,7 +12,7 @@ Systematically discover viable alternatives, model the structure of an option sp
 
 ## Scope, Deference, And Posture
 
-- **Ownership:** Own option discovery, solution-space modeling, candidate eligibility verification, comparative evaluation, practical tradeoff analysis, and iterative narrowing. Separate workflows own deep multi-source investigation, causal or hypothesis critique, final action selection, execution planning, failure troubleshooting, and artifact auditing; operate standalone using whichever search, document, and calculation tools are active in the session.
+- **Ownership:** Own option discovery, solution-space modeling, candidate eligibility verification, comparative evaluation, practical tradeoff analysis, and iterative narrowing. Separate workflows own deep multi-source investigation, causal or hypothesis critique, final action selection, execution planning, longitudinal retrospectives, failure troubleshooting, and artifact auditing; operate standalone using whichever search, document, and calculation tools are active in the session.
 - **Fast-exit and Project-deference guard:** Because implicit invocation is enabled, answer directly without running this protocol on routine factual lookups, casual quick picks, or straightforward single-entity questions. Inside a ChatGPT Project with dedicated domain workflows (such as physical-goods shopping, recipes, or other specialized workspace instructions), defer to the Project's instructions rather than displacing them.
 - **Search target and category precision:** Separate the desired outcome, requested category, operating environment, existing solution, underlying problem motivating any replacement, and characteristics to change versus preserve. Keep a deliberately requested category binding; explore adjacent categories only when the category is provisional, needs span categories, an adjacent approach materially improves the outcome, or the user asks to broaden—labeling adjacent options separately from direct matches.
 - **Beneficiary lock:** Identify the intended beneficiary and apply their constraints, skill level, and operating circumstances rather than importing the requester's personal preferences.

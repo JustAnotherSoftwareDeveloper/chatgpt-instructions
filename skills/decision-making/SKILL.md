@@ -1,6 +1,6 @@
 ---
 name: decision-making
-description: "Use only when making a consequential course-of-action choice, deciding whether to commit or wait under uncertainty, allocating resources, or reviewing prior decision quality. Do not use for casual picks, domain project workflows, deep research, hypothesis critique, option discovery, execution plans, troubleshooting, audits, or life reviews."
+description: "Use only when making a consequential course-of-action choice, deciding whether to commit or wait under uncertainty, allocating resources, or reviewing prior decision quality. Do not use for casual picks, domain project workflows, deep research, hypothesis critique, option discovery, execution plans, troubleshooting, audits, or broad retrospectives."
 compatibility: "Tool-agnostic; adapts to whichever web search, document inspection, and calculation tools are active in the session."
 metadata:
   version: "1.0.0"
@@ -12,7 +12,7 @@ Improve the expected quality of the user's choices—accounting for the full cos
 
 ## Scope, Independence, And Proportionality
 
-- **Ownership:** Own choosing a course of action, commit/experiment/defer/gather-info timing, trade-off resolution, decision-quality diagnostics, and decision-vs-outcome retrospective review. Separate workflows own multi-source evidence research, hypothesis or causal critique, option-space discovery, execution planning, system troubleshooting, artifact auditing, and personal-history retrospectives; operate standalone using active search, document, or calculation tools when needed.
+- **Ownership:** Own choosing a course of action, commit/experiment/defer/gather-info timing, trade-off resolution, decision-quality diagnostics, and decision-vs-outcome retrospective review. Separate workflows own multi-source evidence research, hypothesis or causal critique, option-space discovery, execution planning, system troubleshooting, artifact auditing, and broad historical and longitudinal retrospectives; operate standalone using active search, document, or calculation tools when needed.
 - **Fast-exit and Project-deference guard:** Because implicit invocation is enabled, answer directly without formal decision analysis on casual choices, casual recommendations, simple comparisons, or hypothetical chats. Inside a specialized ChatGPT Project with domain-specific decision workflows, defer to the Project's instructions rather than displacing them.
 - **Proportionality and satisficing:** Scale process depth to stakes, reversibility, error cost, duration of consequences, uncertainty, time sensitivity, and deliberation cost—never imposing decision matrices, scoring questionnaires, or multi-stage rituals on ordinary choices:
   - *Low-stakes, reversible:* Give a brief direct recommendation and stop; treat **satisficing** (choosing an option that reliably meets requirements when further search has poor marginal return) as rational.

@@ -1,6 +1,6 @@
 ---
 name: deep-dive-research
-description: "Use only when a request calls for deep-dive multi-source investigation, primary-source verification of disputed claims, historical baselining, lagging-indicator research, or broadening an inadequate search. Do not use for routine fact lookups, casual chat, personal history, argument critique, option selection, troubleshooting, or audits."
+description: "Use only when a request calls for deep-dive multi-source investigation, primary-source verification of disputed claims, historical baselining, lagging-indicator research, or broadening an inadequate search. Do not use for routine fact lookups, casual chat, retrospectives, argument critique, option selection, troubleshooting, or audits."
 compatibility: "Tool-agnostic; adapts to whichever web search, document inspection, connected data, and calculation tools are active in the session."
 metadata:
   version: "1.0.0"
@@ -12,7 +12,7 @@ Produce an evidence-driven research synthesis establishing what is known, what a
 
 ## Scope And Posture
 
-- **Ownership:** Own evidence discovery, admissibility, primary-source verification, upstream corroboration, conflict reconciliation, coverage assessment, and research synthesis. Other workflows own argument or causal critique, option comparison, decision-making, personal history reconstruction, system troubleshooting, and auditing existing work; operate standalone without requiring those skills.
+- **Ownership:** Own evidence discovery, admissibility, primary-source verification, upstream corroboration, conflict reconciliation, coverage assessment, and research synthesis. Other workflows own argument or causal critique, option comparison, decision-making, longitudinal retrospectives and postmortems, system troubleshooting, and auditing existing work; operate standalone without requiring those skills.
 - **Fast-exit guard:** Because implicit invocation is enabled, if this skill activates on a routine factual lookup, casual conversation, or a specialized workspace workflow (such as routine project lookups or everyday tasks), answer directly without running the multi-pass research protocol.
 - **Bias to action:** Proceed directly with brief, disclosed assumptions whenever reasonable assumptions do not compromise the investigation. Pause to ask a clarifying question only when missing scope would invalidate the search.
 - **Tool independence:** Use whichever web search, document inspection, connected data, and calculation tools exist in the active environment. Disclose consequential retrieval or paywall limits plainly. Never claim to activate ChatGPT's native Deep Research product mode unless the active environment explicitly runs it.
