@@ -1,0 +1,7 @@
+interface:
+  display_name: "Retrospective"
+  short_description: "Reconstruct past periods, outcomes, and lessons across time."
+  default_prompt: "Use @retrospective to reconstruct and analyze a past period, outcome, or pattern."
+
+policy:
+  allow_implicit_invocation: true
