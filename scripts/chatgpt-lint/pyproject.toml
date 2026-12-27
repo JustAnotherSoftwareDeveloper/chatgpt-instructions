@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "chatgpt-lint"
+version = "0.1.0"
+description = "Validation-only CLI and shared primitives for ChatGPT Projects and Global ChatGPT Skills."
+requires-python = ">=3.11"
+dependencies = [
+    "click>=8.1",
+    "pyyaml>=6.0",
+    "tiktoken>=0.7",
+]
+
+[project.scripts]
+chatgpt-project-check = "cli.chatgpt_project_check:main"
+chatgpt-skill-check = "cli.chatgpt_skill_check:main"
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1",
+    "pytest>=8.3",
+    "pytest-cov>=6.0",
+    "ruff>=0.9",
+    "types-pyyaml>=6.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lib", "src/cli"]
+
+[tool.pyright]
+pythonVersion = "3.11"
+typeCheckingMode = "strict"
+include = ["src", "tests"]
+exclude = ["**/__pycache__", ".venv", "dist", "build"]
+extraPaths = ["src"]
+reportUnnecessaryTypeIgnoreComment = "error"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = ["--strict-markers", "--strict-config", "--import-mode=importlib"]
+xfail_strict = true
+filterwarnings = ["error"]
+markers = [
+    "unit: fast, isolated unit tests with no external I/O",
+    "integration: CLI and filesystem integration tests",
+]
+
+[tool.coverage.run]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+exclude_also = [
+    "if TYPE_CHECKING:",
+    "@overload",
+    "assert_never\\(",
+]

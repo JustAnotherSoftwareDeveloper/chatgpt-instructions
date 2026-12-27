@@ -1,0 +1,76 @@
+target-version = "py311"
+line-length = 88
+src = ["src", "."]
+
+[lint]
+select = [
+    "E",     # pycodestyle errors
+    "W",     # pycodestyle warnings
+    "F",     # Pyflakes
+    "I",     # isort
+    "UP",    # pyupgrade
+    "B",     # flake8-bugbear
+    "S",     # flake8-bandit
+    "ASYNC", # flake8-async
+    "DTZ",   # flake8-datetimez
+    "TRY",   # tryceratops
+    "PT",    # flake8-pytest-style
+    "SIM",   # flake8-simplify
+    "TC",    # flake8-type-checking
+    "ERA",   # eradicate
+    "PERF",  # perflint
+    "PLC",   # Pylint convention
+    "PLE",   # Pylint error
+    "PLW",   # Pylint warning
+    "RUF",   # Ruff-native rules
+    "D",     # pydocstyle
+]
+extend-select = ["D400", "D401", "D404"]
+ignore = [
+    "W191",   # tab-indentation conflicts with ruff format
+    "E111",   # indentation not a multiple of four conflicts with ruff format
+    "E114",   # indentation not a multiple of four (comment) conflicts with ruff format
+    "E117",   # over-indented conflicts with ruff format
+    "D206",   # docstring indentation conflicts with ruff format
+    "D300",   # triple double quotes conflict with ruff format
+    "COM812", # missing-trailing-comma conflicts with ruff format
+    "ISC001", # single-line implicit string concat conflicts with ruff format
+    "ISC002", # multi-line implicit string concat conflicts with ruff format
+    "TRY003", # allow clear inline exception messages
+]
+
+[lint.pydocstyle]
+convention = "google"
+
+[lint.flake8-type-checking]
+strict = true
+
+[lint.per-file-ignores]
+"tests/**/*" = [
+    "S101",    # assert is required in pytest
+    "S105",    # allow inline fixture strings
+    "S106",
+    "PLR2004", # allow inline test constants
+    "D",       # tests do not require docstrings on every helper
+]
+"test_*.py" = [
+    "S101",
+    "S105",
+    "S106",
+    "PLR2004",
+    "D",
+]
+"*_test.py" = [
+    "S101",
+    "S105",
+    "S106",
+    "PLR2004",
+    "D",
+]
+"conftest.py" = [
+    "S101",
+    "S105",
+    "S106",
+    "PLR2004",
+    "D",
+]
