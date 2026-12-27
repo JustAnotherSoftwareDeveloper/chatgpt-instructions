@@ -1,0 +1,7 @@
+interface:
+  display_name: "Decision Making"
+  short_description: "Frame choices, weigh tradeoffs, and decide under uncertainty."
+  default_prompt: "Use @decision-making to frame a consequential choice or review a decision."
+
+policy:
+  allow_implicit_invocation: true
