@@ -1,0 +1,7 @@
+interface:
+  display_name: "Audit & Review"
+  short_description: "Audit work, models, data, and claims against clear criteria."
+  default_prompt: "Use @audit-and-review to audit this artifact against its requirements and evidence, reporting severity-ranked findings and coverage limits."
+
+policy:
+  allow_implicit_invocation: true
