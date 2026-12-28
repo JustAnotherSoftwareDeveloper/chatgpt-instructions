@@ -1,6 +1,6 @@
 ---
 name: retrospective
-description: "Use only when substantively reconstructing past periods, longitudinal change, project postmortems, goal or forecast verification, historical reassessments, or audits of past chats and assistant advice. Do not use for routine past-fact lookups, casual recall, domain project reviews, single-choice decision audits, active troubleshooting, deep research, or planning."
+description: "Use only when substantively reconstructing past periods, longitudinal change, project postmortems, goal or forecast verification, historical reassessments, or longitudinal reviews of past chats and assistant advice. Do not use for routine past-fact lookups, casual recall, domain project reviews, artifact or decision audits, active troubleshooting, deep research, or planning."
 compatibility: "Tool-agnostic; adapts to whichever conversation-history, memory, file, connected-record, web-search, and calculation tools are active in the session."
 metadata:
   version: "1.0.0"
