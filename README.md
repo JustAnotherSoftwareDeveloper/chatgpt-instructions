@@ -1,94 +1,97 @@
 # chatgpt-instructions
 
-Authoring, local validation, and `.zip` packaging repository for ChatGPT Projects (`projects/`) and portable Global ChatGPT Skills (`skills/`). Includes deterministic Python CLIs and two project-local coding-agent skill families discovered automatically by OpenCode and Antigravity.
+A library of 8 portable Global ChatGPT Skills (`skills/`) and 3 domain-specific ChatGPT Projects (`projects/`), backed by local Python validation and `.zip` packaging tools (`scripts/chatgpt-lint/`).
+
+Each Global Skill encodes an established analytical or operational methodology into a compact `SKILL.md` with on-demand reference files. Each ChatGPT Project pairs always-on `MAIN.md` instructions with flat workflow files for a single recurring domain.
+
+## Global ChatGPT Skills
+
+All 8 skills follow the `agentskills.io` bundle format, work independently without cross-skill dependencies, and use mutually exclusive trigger boundaries so they can be installed together in one ChatGPT account.
+
+| Skill | Invoke | Focus |
+| --- | --- | --- |
+| [Deep Dive Research](skills/deep-dive-research/) | `@deep-dive-research` | Multi-source investigation, primary-source verification, independent corroboration, and historical baselining |
+| [Critical Analysis](skills/critical-analysis/) | `@critical-analysis` | Hypothesis testing, causal and systemic mechanisms, competing explanations, and conditional forecasting |
+| [Discovery & Evaluation](skills/discovery-and-evaluation/) | `@discovery-and-evaluation` | Option-space mapping, candidate discovery, eligibility vetting, tier analysis, and tradeoff comparisons |
+| [Decision Making](skills/decision-making/) | `@decision-making` | Consequential choices under uncertainty using PrOACT, Value-Focused Thinking, MCDA, VOI, and DMDU/RDM |
+| [Planning & Strategy](skills/planning-and-strategy/) | `@planning-and-strategy` | Rumelt's Strategy Kernel, Theory of Change, resource-aware roadmaps, WIP/capacity control, and assumption-based adaptation |
+| [Diagnosis & Troubleshooting](skills/diagnosis-and-troubleshooting/) | `@diagnosis-and-troubleshooting` | Active fault isolation and fix verification using 8D lifecycle governance, Kepner-Tregoe Problem Analysis, and SRE practices |
+| [Audit & Review](skills/audit-and-review/) | `@audit-and-review` | Evidence-driven QA audits, source/requirements verification, model and data checks, and regression reviews (ISO/IEC 20246, IIA/GAO, AQuA Book) |
+| [Retrospective](skills/retrospective/) | `@retrospective` | Longitudinal reconstruction across historical chats and records, forecast calibration, and blameless postmortems |
+
+Every skill enables narrow implicit activation (`allow_implicit_invocation: true`) alongside explicit `@<name>` invocation, and defers to specialized ChatGPT Project instructions when active inside a Project.
+
+## ChatGPT Projects
+
+Projects are flat workspaces containing one `MAIN.md` (pasted into ChatGPT Project Instructions) plus flat `.md` workflow and reference files (uploaded as Project Files):
+
+- **[Recipes](projects/recipes/MAIN.md)** (`10` files) — Technique-first culinary research, recipe development, nutrition calculation, meal prep, troubleshooting, and recipe audits. Edit `MAIN.md` defaults for your own kitchen gear and dietary preferences.
+- **[Shopping](projects/shopping/MAIN.md)** (`9` files) — Independent physical-goods buying research covering product discovery, price-tier mapping, seller evaluation, quick checks, and purchase audits. Defaults to USD and US shipping.
+- **[Fantasy Football](projects/fantasy-football/MAIN.md)** (`5` files) — Lineup selection, start/sit decisions, waivers/streaming, and post-week reviews customized for a specific 12-team Full PPR ESPN league (edit the league baseline in `MAIN.md` before reusing).
+
+## Using In ChatGPT
+
+### Install Global Skills
+
+Requires Python 3.11+ and [`uv`](https://docs.astral.sh/uv/). Build validated `.zip` archives into the gitignored `dist/` directory, then upload the `.zip` files you want in ChatGPT's Skills settings:
+
+```sh
+# Validate (--strict) and package all 8 skills into dist/<name>.zip
+make zip
+
+# Package a single skill
+make zip SKILL=audit-and-review
+```
+
+Each archive contains a single `<name>/` root directory with junk and hidden files excluded, and fails before writing if strict validation reports any error or warning.
+
+### Set Up A ChatGPT Project
+
+1. Create a new Project in ChatGPT.
+2. Copy the contents of `projects/<project>/MAIN.md` into the Project's **Instructions** field.
+3. Upload the remaining `.md` files in `projects/<project>/` to the Project's **Files** section.
+
+## Local Validation And Testing
+
+Run checks from the repository root:
+
+```sh
+make check          # Validate all projects and skills (--strict)
+make test           # Run the scripts/chatgpt-lint pytest suite
+make clean          # Remove dist/
+```
+
+For targeted runs or JSON output, invoke the CLIs directly with `--project scripts/chatgpt-lint`:
+
+```sh
+uv run --project scripts/chatgpt-lint chatgpt-project-check projects/recipes --json
+uv run --project scripts/chatgpt-lint chatgpt-project-check projects/shopping --plan plus
+uv run --project scripts/chatgpt-lint chatgpt-skill-check --strict --json skills/audit-and-review
+uv run --project scripts/chatgpt-lint chatgpt-skill-zip skills/audit-and-review -o dist --strict --json
+```
+
+Run `make help` to list all Makefile targets.
 
 ## Repository Layout
 
 ```text
 chatgpt-instructions/
-├── projects/                 # ChatGPT Projects: always-on MAIN.md + flat .md sources
-│   ├── fantasy-football/
-│   ├── recipes/
-│   └── shopping/
-├── skills/                   # Global ChatGPT Skills (skills/<name>/)
-├── tests/skills/             # External pytest suites (created per scripted skill: tests/skills/<name>/)
-├── .agents/skills/           # OpenCode & Antigravity coding-agent skills (11 skills)
-├── scripts/chatgpt-lint/     # Python 3.11+ validation/packaging CLIs and test suite
-├── Makefile                  # Shortcuts for validation, testing, and skill zipping
-├── dist/                     # Gitignored .zip output directory for skill uploads
-└── LICENSE
+├── skills/                   # 8 portable Global ChatGPT Skill bundles (skills/<name>/)
+├── projects/                 # 3 ChatGPT Projects (MAIN.md + flat .md Project Files)
+├── scripts/chatgpt-lint/     # Python 3.11+ validation and .zip packaging CLIs + tests
+├── .agents/skills/           # Project-local OpenCode & Antigravity authoring skills
+├── .github/                  # Coding-agent repository routing instructions
+├── Makefile                  # Shortcuts for make check, make test, make zip, make clean
+└── LICENSE                   # GPL-3.0
 ```
 
-- **`projects/<project>/` (ChatGPT Projects):** Flat workspace containers pairing always-on `MAIN.md` instructions with flat `.md` sources.
-- **`skills/<name>/` and `tests/skills/<name>/` (Global ChatGPT Skills):** Portable `agentskills.io` bundles (`SKILL.md`, optional `agents/openai.yaml`, `references/`, Python-only `scripts/*.py`, `assets/`), with unit tests isolated outside each bundle under `tests/skills/<name>/`.
-- **`.agents/skills/<name>/` (Coding-Agent Skills):** Project-local skills for OpenCode and Antigravity governing how Projects and Global Skills are planned, authored, and audited.
-- **`scripts/chatgpt-lint/` (Validator & Packaging CLIs):** Python package providing `chatgpt-project-check`, `chatgpt-skill-check`, and `chatgpt-skill-zip`.
+Contributors using OpenCode or Antigravity can see [`.github/copilot-instructions.md`](.github/copilot-instructions.md) for the three-zone authoring map and the 11 project-local coding-agent skills under [`.agents/skills/`](.agents/skills/).
 
-## Local Validation
+## Scope And Limits
 
-Requires Python 3.11+ and `uv`. Run validator commands from the repository root using `--project scripts/chatgpt-lint` so relative `projects/` and `skills/` paths resolve from the repo root:
-
-```sh
-# Validate all ChatGPT Projects
-uv run --project scripts/chatgpt-lint chatgpt-project-check projects/
-
-# Validate one ChatGPT Project with JSON output or an explicit plan tier
-uv run --project scripts/chatgpt-lint chatgpt-project-check projects/recipes --json
-uv run --project scripts/chatgpt-lint chatgpt-project-check projects/shopping --plan plus
-
-# Inspect Global ChatGPT Skill validator options (or validate a bundle under skills/<name>/)
-uv run --project scripts/chatgpt-lint chatgpt-skill-check --help
-```
-
-Once a Global ChatGPT Skill exists under `skills/<name>/`, validate it (and run any external script tests under `tests/skills/<name>/`) with:
-
-```sh
-uv run --project scripts/chatgpt-lint chatgpt-skill-check skills/<name>
-uv run --project scripts/chatgpt-lint pytest tests/skills/<name> -q
-```
-
-Run the validator and packager package unit and integration tests:
-
-```sh
-uv run --directory scripts/chatgpt-lint pytest -q
-```
-
-All CLIs exit `0` when clean (or warnings-only without `--strict`), `1` on validation errors (or warnings with `--strict`), and `2` on invalid input paths, packaging constraint failures, or invalid options.
-
-## Packaging Skills For Upload
-
-Build deterministic `.zip` archives (single `<name>/` root folder, junk/hidden files excluded, validated before writing) into the gitignored `dist/` directory:
-
-```sh
-# Validate (--strict) and zip all skills into dist/<name>.zip
-make zip
-
-# Validate (--strict) and zip a single skill
-make zip SKILL=retrospective
-
-# Remove dist/
-make clean
-
-# Direct CLI usage
-uv run --project scripts/chatgpt-lint chatgpt-skill-zip skills/ --strict
-uv run --project scripts/chatgpt-lint chatgpt-skill-zip skills/retrospective -o dist --json
-```
-
-Run `make help` to see all shortcuts (`make check`, `make test`, `make zip`, `make clean`).
-
-## Coding-Agent Skill Families
-
-OpenCode and Antigravity automatically discover the 11 project-local skills under [`.agents/skills/`](.agents/skills/) without extra configuration:
-
-- **Family 1 — ChatGPT Projects (`projects/<project>/`):** `chatgpt-project-planning`, `chatgpt-project-writer`, `chatgpt-project-reviewer`, and `chatgpt-project-style-guide`.
-- **Family 2 — Global ChatGPT Skills (`skills/<name>/` and `tests/skills/<name>/`):** `chatgpt-skill-planning`, `chatgpt-skill-writer`, `chatgpt-skill-script-writer`, `chatgpt-skill-reviewer`, `chatgpt-skill-style-guide`, and `chatgpt-skill-script-style-guide`.
-- **Shared Prompt Craft:** `chatgpt-prompt-style-guide`, providing model-agnostic instruction craft consumed by both families.
-
-## Scope Boundaries
-
-- **No upload or sync automation:** Local `.zip` archives are built into gitignored `dist/` for manual upload to ChatGPT; this repository excludes upload/sync APIs, staging manifests, and browser automation.
-- **No behavioral eval suites:** Local checks cover deterministic structure, schema, chunking, and static security rules rather than transcript grading.
-- **Python-only Global Skill scripts:** Bundled scripts under `skills/<name>/scripts/` use Python 3.11+ only (no Bash, Node.js, or TypeScript), with unit tests kept outside the bundle under `tests/skills/<name>/`.
+- **Manual upload only:** `make zip` produces local `.zip` bundles under gitignored `dist/` for manual upload to ChatGPT; this repository does not include ChatGPT upload APIs, sync manifests, or browser automation.
+- **Deterministic checks, not LLM evals:** `chatgpt-project-check` and `chatgpt-skill-check` enforce structure, frontmatter schema, line/character/token budgets, heading chunking, link integrity, and static security rules rather than grading model transcripts.
+- **Python-only skill scripts:** None of the current 8 skills require bundled scripts; any future scripted skill uses Python 3.11+ under `skills/<name>/scripts/` with unit tests isolated outside the bundle under `tests/skills/<name>/`.
 
 ## License
 
